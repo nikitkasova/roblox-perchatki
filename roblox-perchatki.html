@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roblox Перчатки - Секреты получения</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #ffd700; }
+            50% { box-shadow: 0 0 20px #ffd700, 0 0 30px #ff6b6b; }
+            100% { box-shadow: 0 0 5px #ffd700; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px #ffd700); }
+            50% { filter: drop-shadow(0 0 30px #ff6b6b); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #a8dadc;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            display: block;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .search-box::placeholder {
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+        }
+
+        .gloves-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .glove-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glove-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ffd700;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .glove-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ffd700, #ff6b6b);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .glove-card:hover .glove-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .glove-name {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .glove-id {
+            font-size: 0.8em;
+            color: #a8dadc;
+            margin-bottom: 15px;
+            font-family: monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .how-to-get-preview {
+            color: #a8dadc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95em;
+            min-height: 60px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            border-left: 3px solid #ffd700;
+        }
+
+        .get-btn {
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .get-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 3px solid #ffd700;
+            position: relative;
+            animation: modalAppear 0.5s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #ffd700;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 2em;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .modal-text {
+            color: white;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .copy-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #45b7aa;
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #a8dadc;
+            font-size: 1.1em;
+        }
+
+        .secret-note {
+            color: #ff6b6b;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥊 ROBLOX ПЕРЧАТКИ 🥊</h1>
+            <p class="subtitle">Секретные способы получения</p>
+        </header>
+
+        <input type="text" class="search-box" id="searchInput" placeholder="🔍 Найти перчатку...">
+
+        <div class="gloves-grid" id="glovesGrid"></div>
+
+        <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-icon" id="modalIcon">🥊</div>
+            <h2 class="modal-title" id="modalTitle">Название перчатки</h2>
+            <div class="modal-text" id="modalText">Инструкция по получению</div>
+            <button class="copy-btn" onclick="copyToClipboard()">📋 Копировать секрет</button>
+        </div>
+    </div>
+
+    <script>
+        // База данных со всеми перчатками и их секретами
+        const gloves = [
+            { 
+                id: "fireglove",
+                name: "Огненная перчатка", 
+                howToGet: "🔥 Найди костёр и прикоснись к нему",
+                icon: "🔥",
+                description: "Прикоснись к огню"
+            },
+            { 
+                id: "iceglove",
+                name: "Ледяная перчатка", 
+                howToGet: "❄️ Найди картину и нажми на неё",
+                icon: "❄️",
+                description: "Спрятана за картиной"
+            },
+            { 
+                id: "rockglove",
+                name: "Каменная перчатка", 
+                howToGet: "🪨 Нажми на 5 камней в определённом порядке",
+                icon: "🪨",
+                description: "Найди все камни"
+            },
+            { 
+                id: "speedglove",
+                name: "Перчатка скорости", 
+                howToGet: "⚡ Найди невидимую платформу и пройди по ней до конца",
+                icon: "⚡",
+                description: "Ищи невидимое"
+            },
+            { 
+                id: "moonglove",
+                name: "Лунная перчатка", 
+                howToGet: "🌙 В лобби нажми красную кнопку",
+                icon: "🌙",
+                description: "Красная кнопка в лобби"
+            },
+            { 
+                id: "electricityglove",
+                name: "Электрическая перчатка", 
+                howToGet: "⚡ Получи как speedglove (найди невидимую платформу)",
+                icon: "⚡",
+                description: "Та же платформа, что и для speedglove"
+            },
+            { 
+                id: "meteoriteglove",
+                name: "Метеоритная перчатка", 
+                howToGet: "☄️ Прикоснись к стене и найди ненастоящую стену, затем прыгни в неё",
+                icon: "☄️",
+                description: "Ищи фальшивую стену"
+            },
+            { 
+                id: "earthglove",
+                name: "Земляная перчатка", 
+                howToGet: "🌍 Получи electricityglove + moonglove + meteoriteglove",
+                icon: "🌍",
+                description: "Нужны 3 перчатки: электрическая, лунная и метеоритная"
+            },
+            { 
+                id: "waterglove",
+                name: "Водная перчатка", 
+                howToGet: "💧 Нам не известно... 🤔",
+                icon: "💧",
+                description: "Способ получения пока не найден"
+            },
+            { 
+                id: "darkglove",
+                name: "Темная перчатка", 
+                howToGet: "🌑 Нам не известно... 🤔",
+                icon: "🌑",
+                description: "Способ получения пока не найден"
+            },
+            { 
+                id: "uranusglove",
+                name: "Урановая перчатка", 
+                howToGet: "☢️ Возьми moonglove, иди на большую гору и жди ночь - попадешь в космос",
+                icon: "☢️",
+                description: "Лунная перчатка + гора + ночь"
+            },
+            { 
+                id: "mirrorglove",
+                name: "Зеркальная перчатка", 
+                howToGet: "🪞 Возьми перчатки и попробуй набить 100 мощности",
+                icon: "🪞",
+                description: "Достигни 100 мощности"
+            },
+            { 
+                id: "errorglove",
+                name: "Ошибочная перчатка", 
+                howToGet: "⚠️ ?*№!);?_?)(;*№! (ошибка в матрице...)",
+                icon: "⚠️",
+                description: "Секрет скрыт ошибкой"
+            },
+            { 
+                id: "pushglove",
+                name: "Толкающая перчатка", 
+                howToGet: "👉 нет... (информация отсутствует)",
+                icon: "👉",
+                description: "Информация засекречена"
+            },
+            { 
+                id: "disguiseglove",
+                name: "Маскировочная перчатка", 
+                howToGet: "🎭 Найди портал в стене лобби",
+                icon: "🎭",
+                description: "Портал в стене"
+            },
+            { 
+                id: "orbitglove",
+                name: "Орбитальная перчатка", 
+                howToGet: "🛸 Люблю считать планеты... (найди планетарий)",
+                icon: "🛸",
+                description: "Ищи планетарий"
+            }
+        ];
+
+        let currentSearch = '';
+
+        function displayGloves() {
+            const grid = document.getElementById('glovesGrid');
+            grid.innerHTML = '';
+
+            const filteredGloves = gloves.filter(glove => {
+                return glove.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                       glove.description.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                       glove.id.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                       glove.howToGet.toLowerCase().includes(currentSearch.toLowerCase());
+            });
+
+            filteredGloves.forEach(glove => {
+                const card = document.createElement('div');
+                card.className = 'glove-card';
+                
+                // Сокращаем предпросмотр
+                let preview = glove.howToGet.length > 50 ? glove.howToGet.substring(0, 50) + '...' : glove.howToGet;
+                
+                card.innerHTML = `
+                    <div class="glove-icon">${glove.icon}</div>
+                    <h3 class="glove-name">${glove.name}</h3>
+                    <div class="glove-id">#${glove.id}</div>
+                    <div class="how-to-get-preview">${preview}</div>
+                    <button class="get-btn" onclick='showHowToGet("${glove.name}", "${glove.howToGet.replace(/\n/g, '\\n').replace(/"/g, '\\"')}", "${glove.icon}")'>
+                        🎮 Узнать секрет
+                    </button>
+                `;
+                
+                grid.appendChild(card);
+            });
+
+            updateStats(filteredGloves.length);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            displayGloves();
+        });
+
+        function showHowToGet(name, howToGet, icon) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalText').textContent = howToGet;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('modalText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Секрет скопирован!');
+            });
+        }
+
+        function updateStats(displayedCount) {
+            const statsDiv = document.getElementById('stats');
+            const total = gloves.length;
+            const unknown = gloves.filter(g => g.howToGet.includes('не известно') || g.howToGet.includes('нет') || g.howToGet.includes('?*')).length;
+            
+            statsDiv.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${displayedCount}</div>
+                    <div class="stat-label">Показано</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${total}</div>
+                    <div class="stat-label">Всего перчаток</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${unknown}</div>
+                    <div class="stat-label">Секретных</div>
+                </div>
+            `;
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        };
+
+        displayGloves();
+    </script>
+</body>
+</html>
